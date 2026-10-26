@@ -6,9 +6,7 @@ import {
     UserCheck, 
     XCircle, 
     UserPlus, 
-    MessageSquare, 
-    ArrowLeft, 
-    Users 
+    ArrowLeft 
 } from "lucide-react";
 
 const getIdStr = (item) => {
@@ -56,12 +54,9 @@ const FollowRequestsPage = () => {
         cancelFollowRequest,
         acceptFollowRequest,
         rejectFollowRequest,
-        onlineUsers,
     } = useAuthStore();
     
     const { 
-        setSelectedUser, 
-        setActiveTab, 
         allContacts, 
         getAllContacts, 
         chats, 
@@ -77,12 +72,6 @@ const FollowRequestsPage = () => {
         getAllContacts();
         getMyChatPartners();
     }, [authUser, getFollowRequests, getAllUsers, getAllContacts, getMyChatPartners]);
-
-    const handleChat = (user) => {
-        setSelectedUser(user);
-        setActiveTab("chats");
-        navigate("/");
-    };
 
     // Thorough check if user is already a contact or active chat partner
     const isExistingContactOrChat = (user) => {

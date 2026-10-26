@@ -2,6 +2,7 @@ import User from '../models/User.js'
 import bcryptjs from 'bcryptjs'
 import { generateToken }  from '../lib/util.js'
 import cloudinary from '../lib/cloudinary.js'
+import { ENV } from '../lib/env.js'
 
 export const Signup = async (req, res) => {
     const { fullName, email, password } = req.body; 
@@ -87,8 +88,6 @@ export const Login = async (req, res) => {
         res.status(500).json({ message: "Internal Server Error" });
     }
 }
-
-import { ENV } from '../lib/env.js'
 
 export const Logout = (_, res) => {
     const isProduction = ENV.NODE_ENV === 'production' || process.env.NODE_ENV === 'production';

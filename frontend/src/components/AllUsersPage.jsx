@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
 import { useChatStore } from "../store/useChatStore";
-import { UserPlus, UserCheck, XCircle, MessageSquare } from "lucide-react";
+import { UserPlus, UserCheck, XCircle } from "lucide-react";
 
 const getIdStr = (item) => {
     if (!item) return "";
@@ -38,7 +38,6 @@ const checkIsContact = (user, authUser) => {
 };
 
 const AllUsersPage = () => {
-    const navigate = useNavigate();
     const {
         authUser,
         allUsers,
@@ -50,7 +49,6 @@ const AllUsersPage = () => {
     } = useAuthStore();
     
     const { 
-        setSelectedUser, 
         allContacts, 
         getAllContacts, 
         chats, 

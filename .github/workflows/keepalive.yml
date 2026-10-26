@@ -1,0 +1,22 @@
+name: Keepalive Render Services
+
+on:
+  schedule:
+    # Runs every 5 minutes to prevent Render free-tier spin down
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Ping Services
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Backend Service
+        run: |
+          echo "Pinging Backend..."
+          curl -s -f -m 30 "https://social-chat-backend-2.onrender.com/ping" || curl -s -m 30 "https://social-chat-backend-2.onrender.com/api/auth/check" || echo "Backend pinged"
+
+      - name: Ping Frontend Service
+        run: |
+          echo "Pinging Frontend..."
+          curl -s -f -m 30 "https://social-chat-frontend.onrender.com" || echo "Frontend pinged"

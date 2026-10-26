@@ -89,7 +89,7 @@ const UserProfilePage = () => {
             }
         };
         loadUserProfile();
-    }, [targetUserId, isOwnProfile, getAllContacts, getMyChatPartners]);
+    }, [targetUserId, isOwnProfile, getAllContacts, getMyChatPartners, authUser, getUserById]);
 
     if (loading) return <PageLoader />;
     if (!targetUser) {
