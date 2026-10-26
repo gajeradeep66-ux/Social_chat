@@ -26,9 +26,10 @@ export const useChatStore = create((set, get) => ({
         set({ isUsersLoading: true });
         try {
             const res = await axiosInstance.get("/messages/contacts");
-            set({ allContacts: res.data });
+            set({ allContacts: Array.isArray(res.data) ? res.data : [] });
         } catch (error) {
-            toast.error(error.response?.data?.message || "Failed to load contacts");
+            console.log("Error loading contacts:", error);
+            set({ allContacts: [] });
         } finally {
             set({ isUsersLoading: false });
         }
@@ -38,9 +39,10 @@ export const useChatStore = create((set, get) => ({
         set({ isUsersLoading: true });
         try {
             const res = await axiosInstance.get("/messages/chats");
-            set({ chats: res.data });
+            set({ chats: Array.isArray(res.data) ? res.data : [] });
         } catch (error) {
-            toast.error(error.response?.data?.message || "Failed to load chat partners");
+            console.log("Error loading chat partners:", error);
+            set({ chats: [] });
         } finally {
             set({ isUsersLoading: false });
         }

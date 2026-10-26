@@ -156,7 +156,14 @@ export const getFollowRequests = async (req, res) => {
         const user = await User.findById(req.user._id)
             .populate("followRequests", "fullName profilePic email");
 
-        res.status(200).json(user.followRequests || []);
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        // Filter out null entries from deleted users
+        const validRequests = (user.followRequests || []).filter(reqUser => reqUser && reqUser._id);
+
+        res.status(200).json(validRequests);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

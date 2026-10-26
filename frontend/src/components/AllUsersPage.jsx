@@ -63,18 +63,26 @@ const AllUsersPage = () => {
     }, [authUser, getAllUsers, getAllContacts, getMyChatPartners]);
 
     const isExistingContactOrChat = (user) => {
-        if (!user) return false;
+        if (!user || !user._id) return false;
         const userIdStr = getIdStr(user._id);
 
         const isFollowContact = checkIsContact(user, authUser);
-        const inContactsList = (allContacts || []).some((c) => getIdStr(c._id) === userIdStr);
-        const inChatsList = (chats || []).some((c) => getIdStr(c._id) === userIdStr);
+        const inContactsList = (Array.isArray(allContacts) ? allContacts : []).some(
+            (c) => c && getIdStr(c._id) === userIdStr
+        );
+        const inChatsList = (Array.isArray(chats) ? chats : []).some(
+            (c) => c && getIdStr(c._id) === userIdStr
+        );
 
         return isFollowContact || inContactsList || inChatsList;
     };
 
     // Filter out users who are ALREADY contacts or chat partners
-    const nonContactUsers = allUsers.filter(
+    const safeAllUsers = (Array.isArray(allUsers) ? allUsers : []).filter(
+        (u) => u && typeof u === "object" && u._id
+    );
+
+    const nonContactUsers = safeAllUsers.filter(
         (user) => !isExistingContactOrChat(user)
     );
 

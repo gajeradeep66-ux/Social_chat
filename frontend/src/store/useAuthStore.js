@@ -133,10 +133,10 @@ export const useAuthStore = create((set, get) => ({
         if (!get().authUser) return;
         try {
             const res = await axiosInstance.get("/follow/users");
-            set({ allUsers: res.data });
+            set({ allUsers: Array.isArray(res.data) ? res.data : [] });
         } catch (error) {
-            toast.error(error?.response?.data?.message || error?.message || "Failed to show all users");
             console.log("Error in show all users:", error);
+            set({ allUsers: [] });
         }
     },
 
@@ -145,10 +145,10 @@ export const useAuthStore = create((set, get) => ({
         if (!get().authUser) return;
         try {
             const res = await axiosInstance.get("/follow/requests");
-            set({ followRequests: res.data });
+            set({ followRequests: Array.isArray(res.data) ? res.data : [] });
         } catch (error) {
-            toast.error(error?.response?.data?.message || error?.message || "Failed to fetch follow requests");
             console.log("Error in fetch follow requests:", error);
+            set({ followRequests: [] });
         }
     },
 
