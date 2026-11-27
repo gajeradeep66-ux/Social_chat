@@ -17,7 +17,7 @@ const allowedOrigins = [
 const io = new Server(server, {
     cors: {
         origin: (origin, callback) => {
-            if (!origin || allowedOrigins.includes(origin)) {
+            if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
                 callback(null, origin || true);
             } else {
                 callback(null, origin);
