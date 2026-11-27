@@ -3,6 +3,8 @@ import { axiosInstance } from "../lib/axios";
 import toast from "react-hot-toast";
 import { useAuthStore } from "./useAuthStore";
 
+let messagePollInterval = null;
+
 export const useChatStore = create((set, get) => ({
     allContacts: [],
     chats: [],
@@ -109,7 +111,29 @@ export const useChatStore = create((set, get) => ({
         if (!selectedUser) return;
 
         const socket = useAuthStore.getState().socket;
-        if (!socket) return;
+        if (!socket) {
+            if (messagePollInterval) {
+                clearInterval(messagePollInterval);
+            }
+            messagePollInterval = setInterval(async () => {
+                const currentSelected = get().selectedUser;
+                if (!currentSelected?._id || document.visibilityState !== 'visible') return;
+                try {
+                    const res = await axiosInstance.get(`/messages/${currentSelected._id}`);
+                    if (Array.isArray(res.data)) {
+                        const prev = get().messages;
+                        const prevLastId = prev[prev.length - 1]?._id;
+                        const nextLastId = res.data[res.data.length - 1]?._id;
+                        if (prev.length !== res.data.length || prevLastId !== nextLastId) {
+                            set({ messages: res.data });
+                        }
+                    }
+                } catch {
+                    // Ignore transient polling errors
+                }
+            }, 3500);
+            return;
+        }
 
         socket.off("newMessage");
         socket.on("newMessage", (newMessage) => {
@@ -133,6 +157,10 @@ export const useChatStore = create((set, get) => ({
     },
 
     unsubscribeFromMessages: () => {
+        if (messagePollInterval) {
+            clearInterval(messagePollInterval);
+            messagePollInterval = null;
+        }
         const socket = useAuthStore.getState().socket;
         if (socket) {
             socket.off("newMessage");

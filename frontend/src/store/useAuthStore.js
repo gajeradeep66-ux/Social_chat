@@ -4,10 +4,8 @@ import toast from 'react-hot-toast'
 import { io } from "socket.io-client"
 import { useChatStore } from "./useChatStore"
 
-const BASE_URL = import.meta.env.VITE_BACKEND_URL || 
-    (import.meta.env.MODE === "development" 
-        ? "http://localhost:9056" 
-        : "https://social-chat-backend-2.onrender.com");
+const envBackendUrl = (import.meta.env.VITE_BACKEND_URL || '').trim().replace(/\/+$/, '');
+const SOCKET_URL = envBackendUrl || (import.meta.env.MODE === "development" ? "http://localhost:9056" : "");
 
 export const useAuthStore = create((set, get) => ({
     authUser: null,
@@ -96,10 +94,10 @@ export const useAuthStore = create((set, get) => ({
 
     connectSocket: () => {
         const {authUser} = get()
-        if(!authUser || get().socket?.connected) return
+        if(!authUser || !SOCKET_URL || get().socket?.connected) return
 
         const token = localStorage.getItem('token');
-        const socket = io(BASE_URL, {
+        const socket = io(SOCKET_URL, {
             withCredentials: true,
             auth: { token },
             transports: ['websocket', 'polling']
