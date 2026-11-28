@@ -2,9 +2,9 @@
 
 ## 🌐 Live Demo
 
-[Social Chat](https://social-chat-frontend.onrender.com)
+[Social Chat](https://socialchat-henna.vercel.app/login)
 
-🌐 **Live Demo:** https://social-chat-frontend.onrender.com
+🌐 **Live Demo:**https://socialchat-henna.vercel.app/login
 
 ---
 
@@ -37,7 +37,7 @@ The project is developed using modern web technologies and provides an easy way 
 * **Backend:** Node.js, Express.js
 * **Database:** MongoDB
 * **Real-Time Communication:** Socket.IO
-* **Deployment:** Render
+* **Deployment:** Vercel
 
 ---
 
