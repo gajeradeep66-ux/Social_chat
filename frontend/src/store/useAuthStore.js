@@ -27,6 +27,9 @@ export const useAuthStore = create((set, get) => ({
         } catch (error) {
             console.log(error.response?.status);
             console.log(error.response?.data);
+            if (error.response?.status === 401) {
+                localStorage.removeItem('token');
+            }
             set({ authUser: null })
         } finally {
             set({ isCheckingAuth: false })
@@ -70,14 +73,14 @@ export const useAuthStore = create((set, get) => ({
     logout : async () => {
         try {
             await axiosInstance.post('/auth/logout')
-            localStorage.removeItem('token')
-            set({ authUser : null })
             toast.success("Logged out successfully!!!")
-            get().disconnectSocket();
         } catch (error) {
-            localStorage.removeItem('token')
             toast.error(error?.response?.data?.message || error?.message || "Logout error")
             console.log("Logout error", error?.response?.data?.message || error.message)
+        } finally {
+            localStorage.removeItem('token')
+            set({ authUser : null, followRequests: [], allUsers: [] })
+            get().disconnectSocket();
         }
     },
 

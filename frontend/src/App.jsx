@@ -33,7 +33,7 @@ const App = () => {
             <Route path="/follow-requests" element={authUser ? <FollowRequestsPage /> : <Navigate to={'/login'}/> } />
             <Route path="/users" element={authUser ? <AllUsersPage  /> : <Navigate to={'/login'}/> } />
             <Route path="/profile/:id" element={authUser ? <UserProfilePage /> : <Navigate to={'/login'} />}/>
-            <Route path="*" element={"404 Not Found"} />
+            <Route path="*" element={<Navigate to={authUser ? "/" : "/login"} replace />} />
           </Routes>
         </div>
 
