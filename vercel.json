@@ -7,7 +7,13 @@
     },
     "frontend": {
       "root": "frontend",
-      "framework": "vite"
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
     }
   },
   "rewrites": [
@@ -18,29 +24,10 @@
       }
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/(.*)",
       "destination": {
         "service": "frontend"
       }
-    },
-    {
-      "source": "/(.*\\..*)",
-      "destination": {
-        "service": "frontend"
-      }
-    },
-    {
-      "source": "/((?!api/|assets/|.*\\..*).*)",
-      "destination": {
-        "service": "frontend"
-      },
-      "transforms": [
-        {
-          "type": "request.path",
-          "op": "set",
-          "args": "/index.html"
-        }
-      ]
     }
   ]
 }
